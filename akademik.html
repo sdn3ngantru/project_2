@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDN 3 Ngantru - Program Akademik</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Menggunakan font Inter sebagai standar */
+        :root {
+            font-family: 'Inter', sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Efek hover untuk link navigasi */
+        .nav-link:hover {
+            color: #1d4ed8; /* Blue-700 */
+        }
+
+        /* Gaya khusus untuk Tabel CSV */
+        #csvDisplayArea table th, 
+        #csvDisplayArea table td {
+            border: 1px solid #e5e7eb; /* Garis tipis */
+        }
+    </style>
+
+    <script>
+        // Konfigurasi warna Tailwind kustom (Sama dengan halaman lainnya)
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',  // Indigo 800
+                        secondary: '#3b82f6', // Blue 500
+                        accent: '#f59e0b',   // Amber 500
+                    }
+                }
+            }
+        }
+
+        // Fungsi untuk membuka/tutup menu mobile
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Logic untuk Tampilan CSV
+        document.addEventListener('DOMContentLoaded', () => {
+            const floatingCta = document.querySelector('.floating-cta');
+            if (floatingCta) {
+                // Padding bottom disesuaikan dengan tinggi floating CTA
+                document.body.style.paddingBottom = `70px`; 
+            }
+
+            const fileInput = document.getElementById('csvFileInput');
+            if (fileInput) {
+                fileInput.addEventListener('change', handleFileSelect);
+            }
+        });
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            const displayArea = document.getElementById('csvDisplayArea');
+
+            if (!file) {
+                displayArea.innerHTML = `<p class="text-center text-gray-500">Data tabel akan muncul di sini setelah Anda mengunggah file CSV.</p>`;
+                return;
+            }
+
+            // Pastikan file adalah CSV
+            if (!file.name.toLowerCase().endsWith('.csv')) {
+                displayArea.innerHTML = `<p class="text-red-500 text-center font-semibold mt-4">Kesalahan: Hanya file CSV (.csv) yang didukung.</p>`;
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = (e) => {
+                const csvText = e.target.result;
+                try {
+                    const htmlTable = convertCsvToHtml(csvText);
+                    displayArea.innerHTML = htmlTable;
+                } catch (error) {
+                    displayArea.innerHTML = `<p class="text-red-500 text-center font-semibold mt-4">Kesalahan Parsing: Gagal memproses file CSV. Pastikan format CSV benar.</p>`;
+                    console.error("CSV Parsing Error:", error);
+                }
+            };
+
+            reader.onerror = () => {
+                displayArea.innerHTML = `<p class="text-red-500 text-center font-semibold mt-4">Kesalahan: Gagal membaca file.</p>`;
+            };
+
+            reader.readAsText(file);
+        }
+
+        // Fungsi sederhana untuk mengkonversi CSV ke HTML Table
+        function convertCsvToHtml(csv) {
+            // Membagi baris, mengabaikan baris kosong
+            const rows = csv.split('\n').filter(line => line.trim() !== '');
+            if (rows.length === 0) {
+                return `<p class="text-yellow-600 text-center font-semibold mt-4">File CSV kosong.</p>`;
+            }
+
+            let html = `
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200 border border-gray-300 rounded-xl shadow-lg">
+                        <thead class="bg-primary text-white">
+                            <tr>`;
+            
+            // Header (Baris pertama)
+            // Menggunakan regex untuk split yang sederhana, mengasumsikan tidak ada koma di dalam tanda kutip
+            const headerCells = rows[0].split(',').map(cell => cell.replace(/"/g, '').trim());
+            headerCells.forEach(cell => {
+                html += `<th scope="col" class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">${cell}</th>`;
+            });
+            html += `</tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">`;
+
+            // Data (Mulai dari baris kedua)
+            for (let i = 1; i < rows.length; i++) {
+                const dataCells = rows[i].split(',').map(cell => cell.replace(/"/g, '').trim());
+                html += `<tr class="hover:bg-gray-50 transition duration-150">`;
+                dataCells.forEach(cell => {
+                    html += `<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">${cell}</td>`;
+                });
+                html += `</tr>`;
+            }
+
+            html += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            return html;
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header & Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo Sekolah -->
+            <div class="flex items-center space-x-3">
+                <!-- Fallback logo -->
+                <img src="https://placehold.co/56x56/1e40af/ffffff?text=SD" onerror="this.onerror=null; this.src='https://placehold.co/56x56/1e40af/ffffff?text=SD'" alt="Logo SDN 3 Ngantru" class="rounded-full shadow-md w-14 h-14">
+                <a href="index.html" class="text-2xl font-bold text-primary">SDN 3 Ngantru</a>
+            </div>
+
+            <!-- Menu Desktop -->
+            <div class="hidden lg:flex space-x-6 text-lg font-medium items-center">
+                <a href="index.html" class="text-gray-600 nav-link transition duration-300 hover:text-secondary">Beranda</a>
+                <a href="profil.html" class="text-gray-600 nav-link transition duration-300 hover:text-secondary">Profil</a>
+                <!-- Link Aktif -->
+                <a href="akademik.html" class="text-secondary font-semibold border-b-2 border-secondary nav-link transition duration-300">Akademik</a>
+                <a href="manajemen.html" class="text-gray-600 nav-link transition duration-300 hover:text-secondary">Manajemen Sekolah</a>
+                <a href="ppdb.html" class="px-4 py-2 bg-accent text-white rounded-lg shadow-md hover:bg-amber-600 transition duration-300">PPDB 2025</a>
+                <!-- TOMBOL KELUAR BARU -->
+                <a href="index.html" class="px-4 py-2 bg-red-600 text-white rounded-lg shadow-md hover:bg-red-700 transition duration-300">Keluar</a>
+            </div>
+
+            <!-- Tombol Menu Mobile -->
+            <button class="lg:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition duration-300" onclick="toggleMenu()">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col items-center">
+                <a href="index.html" class="nav-link text-gray-800 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium w-full text-center">Beranda</a>
+                <a href="profil.html" class="nav-link text-gray-800 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium w-full text-center">Profil</a>
+                <a href="akademik.html" class="nav-link bg-gray-100 text-secondary block px-3 py-2 rounded-md text-base font-medium w-full text-center">Akademik</a>
+                <a href="manajemen.html" class="nav-link text-gray-800 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium w-full text-center">Manajemen Sekolah</a>
+                <a href="ppdb.html" class="nav-link mt-2 w-11/12 text-center px-4 py-2 bg-accent text-white rounded-lg shadow-md hover:bg-amber-600 transition duration-300">PPDB 2025</a>
+                <!-- TOMBOL KELUAR BARU MOBILE -->
+                <a href="index.html" class="nav-link mt-2 w-11/12 text-center px-4 py-2 bg-red-600 text-white rounded-lg shadow-md hover:bg-red-700 transition duration-300">Keluar</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO Section: Akademik -->
+        <section class="py-20 lg:py-32 bg-primary relative overflow-hidden">
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-4">
+                    Program Akademik Unggulan SDN 3 Ngantru
+                </h1>
+                <p class="text-xl sm:text-2xl mb-8 opacity-90">
+                    Membangun Fondasi Pembelajaran yang Kuat, Inovatif, dan Berkarakter Sesuai Kurikulum Merdeka.
+                </p>
+            </div>
+            <!-- Background Decoration (Waves) -->
+            <svg class="absolute bottom-0 left-0 w-full h-auto text-gray-50 fill-current" viewBox="0 0 1440 100" preserveAspectRatio="none">
+                <path d="M0,64L48,64C96,64,192,64,288,68C384,72,480,80,576,72C672,64,768,40,864,36C960,32,1056,48,1152,44C1248,40,1344,16,1392,4L1440,0L1440,100L1392,100C1344,100,1248,100,1152,100C1056,100,960,100,864,100C768,100,672,100,576,100C480,100,384,100,288,100C192,100,96,100,48,100L0,100Z"></path>
+            </svg>
+        </section>
+
+        <!-- KURIKULUM INTI -->
+        <section id="kurikulum" class="py-16 lg:py-24 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl lg:text-4xl font-bold text-center text-primary mb-6">Filosofi Kurikulum Merdeka</h2>
+                <p class="text-center text-lg text-gray-600 max-w-3xl mx-auto mb-12">
+                    Kami tidak hanya mengajar, tetapi memfasilitasi penemuan dan pengembangan potensi unik setiap siswa melalui pendekatan yang fleksibel dan berpusat pada anak.
+                </p>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Kartu 1: PjBL -->
+                    <div class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-secondary hover:shadow-2xl transition duration-500 transform hover:translate-y-[-5px]">
+                        <div class="text-secondary mb-4">
+                            <!-- Icon for Project-Based Learning -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9h2m-2 6h2m-2-2h14M3 10h18" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-primary mb-3">Project-Based Learning (PjBL)</h3>
+                        <p class="text-gray-600">Siswa terlibat langsung dalam proyek nyata untuk menerapkan ilmu, meningkatkan kreativitas, dan mengasah kemampuan kolaborasi tim.</p>
+                    </div>
+
+                    <!-- Kartu 2: Kemandirian -->
+                    <div class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-accent hover:shadow-2xl transition duration-500 transform hover:translate-y-[-5px]">
+                        <div class="text-accent mb-4">
+                            <!-- Icon for Independence -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-primary mb-3">Kemandirian Belajar</h3>
+                        <p class="text-gray-600">Kami mendorong siswa untuk bertanggung jawab atas proses belajar mereka sendiri, menyiapkan mereka menjadi pembelajar seumur hidup yang proaktif.</p>
+                    </div>
+
+                    <!-- Kartu 3: Profil Pelajar Pancasila -->
+                    <div class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-primary hover:shadow-2xl transition duration-500 transform hover:translate-y-[-5px]">
+                        <div class="text-primary mb-4">
+                            <!-- Icon for Character -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h-4m-7 0h4m-7 0a2 2 0 012-2h10a2 2 0 012 2v-3h2V9l-6-6-6 6v8h2m-4 0V9a2 2 0 012-2h10a2 2 0 012 2v8" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-primary mb-3">Penguatan Karakter</h3>
+                        <p class="text-gray-600">Integrasi nilai-nilai Profil Pelajar Pancasila dalam setiap kegiatan, membentuk siswa yang beriman, berakhlak mulia, dan bergotong royong.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TIGA PILAR UTAMA -->
+        <section id="pilars" class="py-16 lg:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl lg:text-4xl font-bold text-center text-primary mb-12 border-b-4 border-accent pb-2 inline-block">Tiga Pilar Pembelajaran Inti</h2>
+
+                <div class="space-y-12">
+                    <!-- Pilar 1: Literasi -->
+                    <div class="flex flex-col lg:flex-row items-center bg-gray-100 p-6 rounded-2xl shadow-md">
+                        <div class="lg:w-1/4 flex-shrink-0 text-center lg:text-left mb-4 lg:mb-0">
+                            <span class="text-5xl lg:text-6xl text-secondary">📖</span>
+                        </div>
+                        <div class="lg:w-3/4 lg:ml-8">
+                            <h3 class="text-2xl font-bold text-secondary mb-2">1. Literasi</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                Kami fokus pada kemampuan siswa untuk memahami, menggunakan, mengevaluasi, merefleksikan, dan berinteraksi dengan teks dalam berbagai format. Ini bukan sekadar membaca, melainkan membentuk daya kritis dan komunikasi yang efektif. Program membaca harian dan diskusi kelompok menjadi inti.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Pilar 2: Numerasi -->
+                    <div class="flex flex-col lg:flex-row items-center bg-gray-100 p-6 rounded-2xl shadow-md">
+                        <div class="lg:w-1/4 flex-shrink-0 text-center lg:text-left mb-4 lg:mb-0">
+                            <span class="text-5xl lg:text-6xl text-accent">🔢</span>
+                        </div>
+                        <div class="lg:w-3/4 lg:ml-8">
+                            <h3 class="text-2xl font-bold text-accent mb-2">2. Numerasi</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                Numerasi adalah kemampuan menganalisis data dan menggunakan penalaran matematis untuk memecahkan masalah praktis. Kami mengajarkan matematika terapan yang relevan dengan kehidupan, menumbuhkan pola pikir logis dan analitis sejak dini.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Pilar 3: Pendidikan Karakter -->
+                    <div class="flex flex-col lg:flex-row items-center bg-gray-100 p-6 rounded-2xl shadow-md">
+                        <div class="lg:w-1/4 flex-shrink-0 text-center lg:text-left mb-4 lg:mb-0">
+                            <span class="text-5xl lg:text-6xl text-primary">🤝</span>
+                        </div>
+                        <div class="lg:w-3/4 lg:ml-8">
+                            <h3 class="text-2xl font-bold text-primary mb-2">3. Pendidikan Karakter</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                Disiplin, integritas, dan kepedulian sosial diajarkan melalui praktik nyata, bukan hanya teori. Program pembiasaan baik, seperti senyum-salam-sapa dan kegiatan sosial, membentuk siswa yang beretika dan bertanggung jawab terhadap komunitas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUMBER DAYA & DUKUNGAN SISWA -->
+        <section id="dukungan" class="py-16 lg:py-24 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl lg:text-4xl font-bold text-center text-primary mb-12">Lingkungan Belajar yang Mendukung</h2>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Dukungan 1: Pustaka -->
+                    <div class="flex flex-col items-center bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-b-4 border-secondary">
+                        <span class="text-5xl text-secondary mb-3">📚</span>
+                        <h4 class="text-xl font-semibold text-primary mb-2">Pustaka Digital & Fisik</h4>
+                        <p class="text-center text-sm text-gray-600">Akses mudah ke koleksi buku yang lengkap, majalah anak, dan sumber daya digital untuk mendukung eksplorasi pengetahuan.</p>
+                    </div>
+
+                    <!-- Dukungan 2: Konseling -->
+                    <div class="flex flex-col items-center bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-b-4 border-accent">
+                        <span class="text-5xl text-accent mb-3">🗣️</span>
+                        <h4 class="text-xl font-semibold text-primary mb-2">Bimbingan Konseling (BK)</h4>
+                        <p class="text-center text-sm text-gray-600">Dukungan psikologis dan motivasi akademik yang berkelanjutan untuk membantu siswa mengatasi tantangan belajar dan personal.</p>
+                    </div>
+
+                    <!-- Dukungan 3: Kelas Adaptif -->
+                    <div class="flex flex-col items-center bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-b-4 border-primary">
+                        <span class="text-5xl text-primary mb-3">💡</span>
+                        <h4 class="text-xl font-semibold text-primary mb-2">Kelas Adaptif</h4>
+                        <p class="text-center text-sm text-gray-600">Pendekatan pengajaran yang fleksibel, disesuaikan dengan kebutuhan dan gaya belajar unik setiap individu siswa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EKSTRAKURIKULER (EKSKUL) -->
+        <section id="ekskul" class="py-16 lg:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl lg:text-4xl font-bold text-center text-primary mb-12 border-b-4 border-accent pb-2 inline-block">Pengembangan Minat & Bakat (Ekstrakurikuler)</h2>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Ekskul Card (Pramuka) -->
+                    <div class="bg-gray-100 p-6 rounded-xl shadow-lg text-center border border-gray-200 hover:shadow-xl transition duration-300">
+                        <span class="text-4xl text-secondary mb-3 inline-block">🏕️</span>
+                        <h4 class="text-xl font-semibold text-primary mb-1">Pramuka (Wajib)</h4>
+                        <p class="text-sm text-gray-600">Melatih kedisiplinan, kepemimpinan, dan kecintaan pada alam melalui kegiatan luar ruangan.</p>
+                    </div>
+                    <!-- Ekskul Card (Seni Rupa) -->
+                    <div class="bg-gray-100 p-6 rounded-xl shadow-lg text-center border border-gray-200 hover:shadow-xl transition duration-300">
+                        <span class="text-4xl text-accent mb-3 inline-block">🎨</span>
+                        <h4 class="text-xl font-semibold text-primary mb-1">Seni Rupa & Melukis</h4>
+                        <p class="text-sm text-gray-600">Saluran kreativitas visual, Melukis, dan pengenalan budaya daerah (Tari Tradisional).</p>
+                    </div>
+                    <!-- Ekskul Card (Olahraga) -->
+                    <div class="bg-gray-100 p-6 rounded-xl shadow-lg text-center border border-gray-200 hover:shadow-xl transition duration-300">
+                        <span class="text-4xl text-secondary mb-3 inline-block">⚽</span>
+                        <h4 class="text-xl font-semibold text-primary mb-1">Olahraga & Bela Diri</h4>
+                        <p class="text-sm text-gray-600">Mengembangkan bakat Futsal, Bulutangkis, dan dasar-dasar Pencak Silat.</p>
+                    </div>
+                    <!-- Ekskul Card (Sains/Komputer) -->
+                    <div class="bg-gray-100 p-6 rounded-xl shadow-lg text-center border border-gray-200 hover:shadow-xl transition duration-300">
+                        <span class="text-4xl text-accent mb-3 inline-block">🔬</span>
+                        <h4 class="text-xl font-semibold text-primary mb-1">Sains & Komputer</h4>
+                        <p class="text-sm text-gray-600">Klub Sains Cilik dan pengenalan literasi digital dasar (Klub Komputer).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CSV VIEWER SECTION BARU -->
+        <section id="csv-viewer" class="py-16 lg:py-24 bg-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl lg:text-4xl font-bold text-center text-primary mb-8 border-b-4 border-secondary pb-2 inline-block mx-auto">Alat Tampilan Data CSV</h2>
+                
+                <div class="bg-white p-6 sm:p-8 rounded-xl shadow-xl">
+                    <p class="text-center text-lg text-gray-700 mb-6">Unggah file CSV Anda untuk melihat datanya dalam format tabel interaktif.</p>
+                    
+                    <input type="file" id="csvFileInput" accept=".csv" class="w-full mb-6 p-4 border-2 border-dashed border-secondary rounded-lg bg-gray-50 text-gray-700 focus:outline-none focus:border-primary transition duration-300">
+                    
+                    <div id="csvDisplayArea" class="mt-8 overflow-x-auto p-4 rounded-lg bg-white border border-gray-200 shadow-inner">
+                        <!-- CSV table will be inserted here -->
+                        <p class="text-center text-gray-500">Data tabel akan muncul di sini setelah Anda mengunggah file CSV.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CTA/Pendaftaran -->
+        <section class="py-16 bg-primary text-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl font-bold mb-4">Siap Mencetak Generasi Unggul?</h2>
+                <p class="text-xl mb-8 opacity-90">
+                    Daftarkan putra/putri Anda dan jadilah bagian dari keluarga besar SDN 3 Ngantru.
+                </p>
+                <a href="ppdb.html" class="inline-block px-10 py-4 text-xl font-bold bg-accent text-white rounded-xl shadow-lg hover:bg-amber-600 transition duration-300 transform hover:scale-105">
+                    Informasi Pendaftaran PPDB 2025
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating CTA (Mobile) -->
+    <div class="floating-cta fixed bottom-0 left-0 right-0 p-3 shadow-2xl z-50 lg:hidden bg-white border-t-4 border-accent">
+        <a href="ppdb.html" class="w-full block text-center py-3 text-white font-extrabold rounded-xl bg-primary hover:bg-indigo-900 transition duration-300 shadow-xl text-lg transform hover:scale-[1.01]">
+            DAFTAR PPDB 2025 SEKARANG!
+        </a>
+    </div>
+
+    <!-- Footer (Diulang dari file index.html) -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h4 class="text-xl font-semibold mb-2">SDN 3 Ngantru</h4>
+            <p class="text-sm text-gray-400">Jl Raya Bayan, Ngantru, Kec. Ngantang, Kab. Malang</p>
+            <p class="text-sm text-gray-400">Telepon: (021) 1234567 | Email: info@sdn3ngantru.sch.id</p>
+            <div class="text-sm text-gray-500 border-t border-gray-700 pt-4 mt-4">
+                &copy; 2025 SDN 3 Ngantru. Hak Cipta Dilindungi.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

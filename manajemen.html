@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Manajemen Sekolah & Operator Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        .card-hover-effect {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <div class="container mx-auto p-4 sm:p-8">
+        <!-- Header Section (Diperbarui dengan Tombol Keluar) -->
+        <header class="mb-10 bg-white p-6 rounded-xl shadow-lg">
+            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center items-center">
+                <!-- Titles -->
+                <div class="text-center sm:text-left mb-4 sm:mb-0">
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-blue-800 mb-1">Sistem Informasi Manajemen Sekolah</h1>
+                    <p class="text-lg sm:text-xl text-gray-600">Modul Fungsional Berdasarkan Tugas Operator Sekolah</p>
+                </div>
+                <!-- Log Out Button -->
+                <a href="index.html" class="px-6 py-2 bg-red-600 text-white font-semibold rounded-lg shadow-md hover:bg-red-700 transition duration-150 ease-in-out">
+                    Keluar
+                </a>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- 1. Pengelolaan Data Pokok Pendidikan (Dapodik) -->
+            <div class="bg-white p-6 rounded-xl card-hover-effect border-l-4 border-blue-500">
+                <!-- Icon: File Text -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-500 mb-4">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <line x1="10" y1="9" x2="8" y2="9"></line>
+                </svg>
+                <h2 class="text-2xl font-semibold text-gray-800 mb-2">DAPODIK & Verifikasi Data</h2>
+                <p class="text-gray-500">Modul utama untuk entri, validasi, dan sinkronisasi data peserta didik, PTK (Guru & Tendik), serta profil dan sarana sekolah ke server pusat.</p>
+                <a href="dapodik.html" class="text-sm font-medium text-blue-600 hover:text-blue-700 mt-3 inline-block">Kelola Data</a>
+            </div>
+
+            <!-- 2. Administrasi Kepegawaian & Kinerja -->
+            <div class="bg-white p-6 rounded-xl card-hover-effect border-l-4 border-green-500">
+                <!-- Icon: Briefcase -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-500 mb-4">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+                <h2 class="text-2xl font-semibold text-gray-800 mb-2">Administrasi PTK & SIMPKB</h2>
+                <p class="text-gray-500">Pencatatan data kepegawaian (guru & tendik), pembaruan Info GTK, pemeriksaan status sertifikasi, dan pengelolaan data kinerja guru.</p>
+                <a href="administrasi_ptk.html" class="text-sm font-medium text-green-600 hover:text-green-700 mt-3 inline-block">Lihat Detail</a>
+            </div>
+
+            <!-- 3. Administrasi Kesiswaan & Beasiswa -->
+            <div class="bg-white p-6 rounded-xl card-hover-effect border-l-4 border-purple-500">
+                <!-- Icon: Users -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-purple-500 mb-4">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <h2 class="text-2xl font-semibold text-gray-800 mb-2">Kesiswaan & Program Bantuan</h2>
+                <p class="text-gray-500">Modul untuk mengelola data siswa, absensi, dan pengajuan/pembaruan data untuk Program Indonesia Pintar (KIP/PIP).</p>
+                <a href="kesiswaan.html" class="text-sm font-medium text-purple-600 hover:text-purple-700 mt-3 inline-block">Cek Status Siswa</a>
+            </div>
+
+            <!-- 4. Inventaris Sarana dan Prasarana -->
+            <div class="bg-white p-6 rounded-xl card-hover-effect border-l-4 border-yellow-500">
+                <!-- Icon: Building -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-yellow-600 mb-4">
+                    <rect x="3" y="2" width="18" height="20" rx="2" ry="2"></rect>
+                    <path d="M7 16l4-4 4 4"></path>
+                    <path d="M7 16l4-4 4 4"></path>
+                    <path d="M12 2v20"></path>
+                </svg>
+                <h2 class="text-2xl font-semibold text-gray-800 mb-2">Sarana & Prasarana (Sarpra)</h2>
+                <p class="text-gray-500">Pendataan dan pembaruan inventaris aset sekolah, kondisi bangunan, serta pengarsipan data terkait administrasi keuangan sarpras.</p>
+                <a href="sarpra.html" class="text-sm font-medium text-yellow-600 hover:text-yellow-700 mt-3 inline-block">Kelola Aset</a>
+            </div>
+
+            <!-- 5. Pelaporan dan Penjaminan Mutu -->
+            <div class="bg-white p-6 rounded-xl card-hover-effect border-l-4 border-red-500">
+                <!-- Icon: Clipboard List -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-500 mb-4">
+                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                    <path d="M12 11v6"></path>
+                    <path d="M12 11h2"></path>
+                    <path d="M12 15h2"></path>
+                </svg>
+                <h2 class="text-2xl font-semibold text-gray-800 mb-2">Pelaporan & Mutu Pendidikan</h2>
+                <p class="text-gray-500">Pengisian aplikasi PMP (Penjaminan Mutu Pendidikan), SPM, Akreditasi, dan pengiriman laporan individu ke Dinas Pendidikan.</p>
+                <a href="pelaporan.html" class="text-sm font-medium text-red-600 hover:text-red-700 mt-3 inline-block">Cek Kuesioner</a>
+            </div>
+
+            <!-- 6. Administrasi Umum & TIK -->
+            <div class="bg-white p-6 rounded-xl card-hover-effect border-l-4 border-indigo-500">
+                <!-- Icon: Settings -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-500 mb-4">
+                    <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 0-2 0l-.15-.09a2 2 0 0 0-1.66.9V13"></path>
+                    <path d="M12.22 22h-.44a2 2 0 0 1-2-2v-.18a2 2 0 0 0-1-1.73l-.43-.25a2 2 0 0 1-2 0l-.15.09a2 2 0 0 1-1.66-.9V13"></path>
+                    <path d="M18.73 17.5a2 2 0 0 0 0-2.32l-.43-.25a2 2 0 0 1-1-1.73V13"></path>
+                    <path d="M22 12c0 2.45-1.7 4.54-4 5.09"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <h2 class="text-2xl font-semibold text-gray-800 mb-2">Dukungan Teknis & Arsip</h2>
+                <p class="text-gray-500">Pengelolaan TIK, pemeliharaan sistem komputer, administrasi persuratan, dan pengarsipan digital/manual seluruh dokumen sekolah.</p>
+                <a href="dukungan_teknis.html" class="text-sm font-medium text-indigo-600 hover:text-indigo-700 mt-3 inline-block">Cek Sistem</a>
+            </div>
+
+        </main>
+        
+        <!-- Footer -->
+        <footer class="text-center mt-10 p-4 text-gray-500 text-sm border-t border-gray-200">
+            <p>&copy; 2025 SDN 3 NGANTRU Operator Sekolah.</p>
+        </footer>
+    </div>
+
+</body>
+</html>

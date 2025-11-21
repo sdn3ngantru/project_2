@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDN 3 Ngantru - Profil Sekolah</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font family (Inter is a good default for clean professional look) */
+        :root {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom styles for smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Style for active link (optional, depends on design choice) */
+        .nav-link:hover {
+            color: #1d4ed8; /* Blue-700 on hover */
+        }
+        /* Style for responsive table to ensure it scrolls horizontally on small screens */
+        .overflow-x-auto table {
+            border-collapse: collapse;
+        }
+    </style>
+    <script>
+        // =========================================================================
+        // PUSAT PENGATURAN TAUTAN NAVIGASI (HANYA UBAH NILAI DI SINI)
+        // =========================================================================
+        const HOME_HREF = 'index.html';          // Tautan Beranda
+        const PROFIL_HREF = 'profil.html';           // Tautan Profil (Saat ini: ke bagian di halaman ini)
+        const AKADEMIK_HREF = 'akademik.html';       // Tautan Akademik (Saat ini: ke bagian di halaman ini)
+        const MANAJEMEN_HREF = 'manajemen.html';     // Tautan Manajemen (Saat ini: ke bagian di halaman ini)
+        
+        const backgroundImageURL = 'background_sekolah.jpg'; // URL gambar latar belakang Beranda
+        // =========================================================================
+
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af', // Indigo/Blue-800 for primary color
+                        secondary: '#3b82f6', // Blue-500
+                        accent: '#f59e0b', // Amber-500
+                    }
+                }
+            }
+        }
+
+        // JavaScript for mobile menu toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 1. LOGIKA UNTUK MEMPERBARUI SEMUA TAUTAN NAVIGASI DARI VARIABEL DI ATAS ---
+            const linkMap = {
+                // Beranda (Logo, Desktop, Mobile)
+                'logo-link': HOME_HREF,
+                'desktop-home-link': HOME_HREF,
+                'mobile-home-link': HOME_HREF,
+
+                // Profil (Desktop, Mobile)
+                'desktop-profil-link': PROFIL_HREF,
+                'mobile-profil-link': PROFIL_HREF,
+                
+                // Akademik (Desktop, Mobile)
+                'desktop-akademik-link': AKADEMIK_HREF,
+                'mobile-akademik-link': AKADEMIK_HREF,
+
+                // Manajemen Sekolah (Desktop, Mobile)
+                'desktop-manajemen-link': MANAJEMEN_HREF,
+                'mobile-manajemen-link': MANAJEMEN_HREF,
+            };
+
+            // Iterasi melalui map dan set atribut href
+            Object.keys(linkMap).forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.href = linkMap[id];
+                }
+            });
+
+
+            // --- 2. LOGIKA SMOOTH SCROLL (Untuk tautan internal yang dimulai dengan '#') ---
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                // Hanya memproses tautan yang menunjuk ke ID (internal fragment)
+                const href = link.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        // Ambil ID section dari atribut href
+                        const targetId = this.getAttribute('href').substring(1);
+                        const targetSection = document.getElementById(targetId);
+                        if (targetSection) {
+                            targetSection.scrollIntoView({ behavior: 'smooth' });
+                        }
+                        // Tutup menu mobile setelah mengklik tautan
+                        const mobileMenu = document.getElementById('mobile-menu');
+                        if (!mobileMenu.classList.contains('hidden')) {
+                             mobileMenu.classList.add('hidden');
+                        }
+                    });
+                }
+            });
+
+            // --- 3. PENGATURAN BACKGROUND BERANDA ---
+            const berandaSection = document.getElementById('beranda');
+            if (berandaSection) {
+                // Jika URL adalah placeholder, gunakan fallback warna
+                if (backgroundImageURL === '#') {
+                     berandaSection.style.backgroundImage = 'none';
+                     berandaSection.classList.add('bg-primary');
+                } else {
+                     berandaSection.style.backgroundImage = `url('${backgroundImageURL}')`;
+                }
+            }
+        });
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header & Navigation Bar (Fixed Top) -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo/School Name -->
+            <div class="flex items-center space-x-3">
+                <img src="logo.png" alt="Logo SDN 3 Ngantru" class="rounded-full shadow-md w-14 h-14 bg-gray-300" onerror="this.onerror=null; this.src='#';">
+                <!-- Tautan Logo/Nama Sekolah. ID: logo-link -->
+                <a id="logo-link" href="#" class="text-2xl font-bold text-primary hover:text-secondary transition duration-300">SDN 3 Ngantru</a>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex space-x-8 text-lg font-medium">
+                <!-- Tautan Beranda Desktop. ID: desktop-home-link -->
+                <a id="desktop-home-link" href="#" class="text-gray-600 transition duration-300 hover:text-secondary">Beranda</a>
+                <!-- Tautan Profil Desktop. ID: desktop-profil-link -->
+                <a id="desktop-profil-link" href="#" class="text-gray-600 nav-link transition duration-300 hover:text-secondary">Profil</a>
+                <!-- Tautan Akademik Desktop. ID: desktop-akademik-link -->
+                <a id="desktop-akademik-link" href="#" class="text-gray-600 nav-link transition duration-300 hover:text-secondary">Akademik</a>
+                <!-- Tautan Manajemen Sekolah Desktop. ID: desktop-manajemen-link -->
+                <a id="desktop-manajemen-link" href="#" class="text-gray-600 nav-link transition duration-300 hover:text-secondary">Manajemen Sekolah</a>
+            </div>
+
+            <!-- Mobile Menu Button (Hamburger) -->
+            <button class="lg:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition duration-300" onclick="toggleMenu()">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu (Dropdown) -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col items-center">
+                <!-- Tautan Beranda Mobile. ID: mobile-home-link -->
+                <a id="mobile-home-link" href="#" class="text-gray-800 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium w-full text-center">Beranda</a>
+                <!-- Tautan Profil Mobile. ID: mobile-profil-link -->
+                <a id="mobile-profil-link" href="#" class="nav-link text-gray-800 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium w-full text-center">Profil</a>
+                <!-- Tautan Akademik Mobile. ID: mobile-akademik-link -->
+                <a id="mobile-akademik-link" href="#" class="nav-link text-gray-800 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium w-full text-center">Akademik</a>
+                <!-- Tautan Manajemen Sekolah Mobile. ID: mobile-manajemen-link -->
+                <a id="mobile-manajemen-link" href="#" class="nav-link text-gray-800 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium w-full text-center">Manajemen Sekolah</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Beranda Section (Home) -->
+        <section id="beranda" 
+                 class="py-20 lg:py-32 text-white bg-cover bg-center relative">
+            <div class="absolute inset-0 bg-primary bg-opacity-70" id="beranda-overlay"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-4">
+                    Selamat Datang di SDN 3 Ngantru
+                </h1>
+                <p class="text-xl sm:text-2xl mb-8">
+                    Mencetak Generasi Unggul, Berkarakter, dan Berwawasan Global.
+                </p>
+                <!-- Tautan Internal menggunakan nav-link untuk smooth scroll, ini tidak dikontrol oleh variabel JS -->
+                <a href="#profil" class="inline-block px-8 py-3 text-lg font-semibold bg-accent text-white rounded-xl shadow-lg hover:bg-amber-600 transition duration-300 transform hover:scale-105 nav-link">
+                    Lanjut ke Profil Sekolah
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. Profil Section (Profile/About) - ID: profil -->
+        <section id="profil" class="py-16 lg:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl lg:text-4xl font-bold text-center text-primary mb-12 border-b-4 border-accent pb-2 inline-block">Profil Sekolah</h2>
+
+                <!-- Bagian 1: Galeri Sekolah (Gambar diubah ke src="#") -->
+                <div class="mb-12 p-6 bg-gray-100 rounded-xl shadow-inner">
+                    <h3 class="text-2xl font-semibold text-secondary mb-4">Galeri Sekolah</h3>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <img src="#" alt="Foto Gedung Depan Sekolah" class="w-full h-auto rounded-lg shadow-md object-cover bg-gray-300 h-48" onerror="this.onerror=null; this.src='#';">
+                        <img src="#" alt="Foto Lapangan Sekolah" class="w-full h-auto rounded-lg shadow-md object-cover bg-gray-300 h-48" onerror="this.onerror=null; this.src='#';">
+                        <img src="#" alt="Foto Aktivitas Siswa" class="w-full h-auto rounded-lg shadow-md object-cover hidden sm:block bg-gray-300 h-48" onerror="this.onerror=null; this.src='#';">
+                    </div>
+                    <p class="mt-4 text-sm text-gray-600 text-center">Tinjau fasilitas dan suasana belajar di SDN 3 Ngantru.</p>
+                </div>
+
+                <!-- Bagian 2: Visi Misi, Sejarah, Filosofi, dan Prestasi -->
+                <div class="grid lg:grid-cols-2 gap-8 mb-12">
+                    <div class="p-8 bg-primary text-white rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-accent mb-4 border-b pb-2 border-white border-opacity-30">Visi, Misi & Filosofi</h3>
+                        <p class="text-xl font-bold mb-2">Visi:</p>
+                        <p class="mb-4">"Mencetak Generasi Unggul, Berkarakter, dan Berwawasan Global."</p>
+                        <p class="text-xl font-bold mb-2">Misi:</p>
+                        <ul class="list-disc list-inside space-y-1 ml-4 text-sm">
+                            <li>Meningkatkan kualitas pembelajaran inovatif.</li>
+                            <li>Mengembangkan potensi bakat dan minat peserta didik.</li>
+                            <li>Menanamkan nilai-nilai karakter religius dan nasionalis.</li>
+                        </ul>
+                        <p class="text-xl font-bold mt-4 mb-2">Filosofi:</p>
+                        <p class="text-sm italic">Pendidikan berpusat pada tiga pilar: Holistik (seimbang), Inklusif (ramah keragaman), dan Berbasis Nilai (integritas & gotong royong).</p>
+                    </div>
+
+                    <div class="p-8 bg-white rounded-xl shadow-lg border-2 border-gray-200">
+                        <h3 class="text-2xl font-bold text-secondary mb-4 border-b pb-2 border-gray-300">Sejarah & Prestasi</h3>
+                        <p class="text-lg font-bold text-gray-800 mb-2">Sejarah Singkat:</p>
+                        <p class="text-gray-700 leading-relaxed mb-4 text-sm">
+                            Didirikan pada tahun 1985, SDN 3 Ngantru telah menjadi pilar pendidikan di Kecamatan Ngantang. Kami berkomitmen adaptif terhadap kurikulum dan teknologi, sambil mempertahankan kearifan lokal. (Akreditasi A Unggul).
+                        </p>
+                        <p class="text-lg font-bold text-gray-800 mt-4 mb-2">Prestasi Sekolah (3 Tahun Terakhir):</p>
+                        <ul class="space-y-2 text-sm text-gray-700">
+                            <li class="flex items-start"><span class="text-accent mr-2 mt-1 font-extrabold">&#10026;</span> Juara 1 Lomba Sains Tingkat Kabupaten (2024)</li>
+                            <li class="flex items-start"><span class="text-accent mr-2 mt-1 font-extrabold">&#10026;</span> Sekolah Adiwiyata Tingkat Provinsi (2023)</li>
+                            <li class="flex items-start"><span class="text-accent mr-2 mt-1 font-extrabold">&#10026;</span> Finalis Lomba Tari Tradisional Nasional (2022)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Bagian 3: Daftar Kepala Sekolah dan Guru -->
+                <div class="p-8 bg-gray-100 rounded-xl shadow-xl">
+                    <h3 class="text-3xl font-bold text-primary text-center mb-10">Pimpinan dan Tenaga Pendidik</h3>
+                    
+                    <!-- Kepala Sekolah -->
+                    <div class="max-w-md mx-auto p-4 bg-white rounded-xl shadow-xl mb-12 border-b-4 border-secondary">
+                        <h4 class="text-center text-xl font-bold text-secondary mb-3">Kepala Sekolah (Saat Ini)</h4>
+                        <div class="flex flex-col items-center">
+                            <img src="#" alt="Foto Kepala Sekolah" class="rounded-lg shadow-lg mb-3 object-cover w-24 h-32 md:w-32 md:h-40 bg-primary" onerror="this.onerror=null; this.src='#';">
+                            <p class="text-2xl font-extrabold text-primary">Lilik Supriati, S.Pd.</p>
+                            <p class="text-sm text-gray-600 italic">Masa Jabatan: 2025 - Sekarang</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Daftar Guru (Tabel Responsif - Menggunakan src="#") -->
+                    <h4 class="text-2xl font-bold text-primary mb-6 border-b pb-2">Daftar Tenaga Pendidik dan Staf</h4>
+                    
+                    <div class="overflow-x-auto rounded-xl shadow-lg border border-gray-200">
+                        <table class="min-w-full bg-white divide-y divide-gray-200">
+                            <thead class="bg-primary text-white">
+                                <tr>
+                                    <!-- Kolom Foto disembunyikan di layar sangat kecil -->
+                                    <th scope="col" class="px-4 py-3 text-left text-sm font-medium uppercase tracking-wider w-1/12 hidden sm:table-cell">Foto</th>
+                                    <th scope="col" class="px-4 py-3 text-left text-sm font-medium uppercase tracking-wider">Nama Lengkap</th>
+                                    <th scope="col" class="px-4 py-3 text-left text-sm font-medium uppercase tracking-wider">Jabatan / Tugas</th>
+                                    <!-- Kolom Status disembunyikan di layar kecil -->
+                                    <th scope="col" class="px-4 py-3 text-left text-sm font-medium uppercase tracking-wider hidden md:table-cell">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <!-- Data Guru 1 -->
+                                <tr class="hover:bg-gray-50 transition duration-150">
+                                    <td class="px-4 py-4 whitespace-nowrap hidden sm:table-cell">
+                                        <img src="indra.jpg" alt="Foto Rina" class="w-16 h-20 rounded object-cover shadow-sm mx-auto bg-accent" onerror="this.onerror=null; this.src='#';">
+                                    </td>
+                                    <td class="px-4 py-4 font-semibold text-gray-900">Indra Wahyu Mujianto, S.Pd.SD</td>
+                                    <td class="px-4 py-4 text-gray-700">Guru Kelas 6</td>
+                                    <td class="px-4 py-4 whitespace-nowrap hidden md:table-cell text-sm text-secondary">PNS</td>
+                                </tr>
+                                <!-- Data Guru 2 -->
+                                <tr class="hover:bg-gray-50 transition duration-150">
+                                    <td class="px-4 py-4 whitespace-nowrap hidden sm:table-cell">
+                                        <img src="rizal.jpg" alt="Foto Farhan" class="w-16 h-20 rounded object-cover shadow-sm mx-auto bg-accent" onerror="this.onerror=null; this.src='#';">
+                                    </td>
+                                    <td class="px-4 py-4 font-semibold text-gray-900">Aburrizal Hamdani Lubis, S.Pd.</td>
+                                    <td class="px-4 py-4 text-gray-700">Guru Kelas 5</td>
+                                    <td class="px-4 py-4 whitespace-nowrap hidden md:table-cell text-sm text-accent">PNS</td>
+                                </tr>
+                                <!-- Data Guru 3 -->
+                                <tr class="hover:bg-gray-50 transition duration-150">
+                                    <td class="px-4 py-4 whitespace-nowrap hidden sm:table-cell">
+                                        <img src="tutut.jpg" alt="Foto Aisyah" class="w-16 h-20 rounded object-cover shadow-sm mx-auto bg-accent" onerror="this.onerror=null; this.src='#';">
+                                    </td>
+                                    <td class="px-4 py-4 font-semibold text-gray-900">Tutut Pujiharto, S.Pd.SD.</td>
+                                    <td class="px-4 py-4 text-gray-700">Guru Kelas 4</td>
+                                    <td class="px-4 py-4 whitespace-nowrap hidden md:table-cell text-sm text-secondary">PNS</td>
+                                </tr>
+                                <!-- Data Guru 4 -->
+                                <tr class="hover:bg-gray-50 transition duration-150">
+                                    <td class="px-4 py-4 whitespace-nowrap hidden sm:table-cell">
+                                        <img src="#" alt="Foto Agus" class="w-16 h-20 rounded object-cover shadow-sm mx-auto bg-accent" onerror="this.onerror=null; this.src='#';">
+                                    </td>
+                                    <td class="px-4 py-4 font-semibold text-gray-900">Tutik Januarti, S.Pd.</td>
+                                    <td class="px-4 py-4 text-gray-700">Guru Kelas 3</td>
+                                    <td class="px-4 py-4 whitespace-nowrap hidden md:table-cell text-sm text-accent">PPPK</td>
+                                </tr>
+                                <!-- Data Staf 1 -->
+                                <tr class="hover:bg-gray-50 transition duration-150 bg-gray-50">
+                                    <td class="px-4 py-4 whitespace-nowrap hidden sm:table-cell">
+                                        <img src="#" alt="Foto Retno" class="w-16 h-20 rounded object-cover shadow-sm mx-auto bg-primary" onerror="this.onerror=null; this.src='#';">
+                                    </td>
+                                    <td class="px-4 py-4 font-semibold text-gray-900">Nurul Ainiyah, S.Pd.SD.</td>
+                                    <td class="px-4 py-4 text-gray-700">Guru Kelas 2</td>
+                                    <td class="px-4 py-4 whitespace-nowrap hidden md:table-cell text-sm text-gray-500">PPPK</td>
+                                </tr>
+                                <!-- Data Staf 2 -->
+                                <tr class="hover:bg-gray-50 transition duration-150 bg-gray-50">
+                                    <td class="px-4 py-4 whitespace-nowrap hidden sm:table-cell">
+                                        <img src="#" alt="Foto Joko" class="w-16 h-20 rounded object-cover shadow-sm mx-auto bg-primary" onerror="this.onerror=null; this.src='#';">
+                                    </td>
+                                    <td class="px-4 py-4 font-semibold text-gray-900">Sulistyo Asih, S.Pd.</td>
+                                    <td class="px-4 py-4 text-gray-700">Guru kelas 1</td>
+                                    <td class="px-4 py-4 whitespace-nowrap hidden md:table-cell text-sm text-gray-500">PNS</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Riwayat Kepala Sekolah -->
+                    <div class="mt-10 pt-6 border-t border-gray-300">
+                        <h4 class="text-xl font-bold text-primary mb-4 text-center">Riwayat Tenaga Kependidikan Sebelumnya</h4>
+                        <div class="flex justify-center flex-wrap space-x-4 space-y-2 text-sm text-gray-600">
+                            <span class="bg-gray-200 py-1 px-3 rounded-full">Nina Tri Anggraeni, S.Pd.</span>
+                            <span class="bg-gray-200 py-1 px-3 rounded-full">Imam Suhadak, S.Ag.</span>
+                            <span class="bg-gray-200 py-1 px-3 rounded-full">Mujiasri, S.Pd.</span>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- 3. Akademik Section (Academics) - ID: akademik -->
+        <section id="akademik" class="py-16 lg:py-24 bg-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl lg:text-4xl font-bold text-center text-primary mb-12 border-b-4 border-accent pb-2 inline-block">Program Akademik</h2>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Kurikulum -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg transform transition duration-500 hover:scale-[1.02]">
+                        <div class="text-4xl text-secondary mb-4"></div>
+                        <h3 class="text-xl font-semibold mb-3">Kurikulum Merdeka</h3>
+                        <p class="text-gray-600">Menerapkan Kurikulum Merdeka dengan fokus pada pembelajaran berbasis proyek untuk mengembangkan karakter profil pelajar Pancasila.</p>
+                    </div>
+
+                    <!-- Fokus Pembelajaran Dasar (Updated) -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg transform transition duration-500 hover:scale-[1.02]">
+                        <div class="text-4xl text-secondary mb-4"></div>
+                        <h3 class="text-xl font-semibold mb-3">Fokus Pembelajaran Dasar</h3>
+                        <p class="text-gray-600">Fokus pada Literasi, Numerasi, dan Pendidikan Karakter sebagai dasar utama pembelajaran untuk kelas 1-6.</p>
+                    </div>
+
+                    <!-- Ekstrakurikuler -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg transform transition duration-500 hover:scale-[1.02]">
+                        <div class="text-4xl text-secondary mb-4"></div>
+                        <h3 class="text-xl font-semibold mb-3">Ekstrakurikuler</h3>
+                        <p class="text-gray-600">Pilihan kegiatan seperti Pramuka, Seni Tari, Melukis, dan olahraga untuk mengembangkan bakat siswa sejak dini.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Manajemen Sekolah Section (School Management) - ID: manajemen -->
+        <section id="manajemen" class="py-16 lg:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl lg:text-4xl font-bold text-center text-primary mb-12 border-b-4 border-accent pb-2 inline-block">Manajemen Sekolah</h2>
+
+                <div class="grid lg:grid-cols-2 gap-10">
+                    <!-- Staf & Guru (Mengarah ke Profil) -->
+                    <div class="p-6 bg-gray-100 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-semibold text-secondary mb-4">Tim Kami</h3>
+                        <p class="text-gray-700 mb-4">
+                            Kami didukung oleh tenaga pengajar dan staf profesional yang berdedikasi tinggi. 
+                            Lihat daftar lengkap pimpinan dan guru kami dalam format tabel yang detail di bagian Profil Sekolah.
+                        </p>
+                        <!-- Tautan Internal menggunakan nav-link untuk smooth scroll -->
+                        <a href="#profil" class="text-primary font-bold hover:underline transition duration-300 flex items-center nav-link">
+                            Lihat Daftar Guru & Staf &rarr;
+                        </a>
+                    </div>
+
+                    <!-- Fasilitas (Tetap) -->
+                    <div class="p-6 bg-white rounded-xl shadow-lg border-2 border-gray-200">
+                        <h3 class="text-2xl font-semibold text-secondary mb-4">Fasilitas Unggulan</h3>
+                        <p class="text-gray-700 mb-4">
+                            Kami menyediakan fasilitas yang mendukung proses belajar mengajar yang nyaman.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <ul class="space-y-2 text-gray-600">
+                                <li>&#10003; Ruang Kelas Nyaman</li>
+                                <li>&#10003; Perpustakaan</li>
+                                <li>&#10003; Ruang UKS</li>
+                            </ul>
+                            <ul class="space-y-2 text-gray-600">
+                                <li>&#10003; Lapangan Serbaguna</li>
+                                <li>&#10003; Mushola/Ruang Ibadah</li>
+                                <li>&#10003; Smart Board</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="mb-4">
+                <h4 class="text-xl font-semibold mb-2">SDN 3 Ngantru</h4>
+                <p class="text-sm text-gray-400">Jl Raya bayanan, Ngantru. Kec. Ngantang, Kab. Malang</p>
+                <p class="text-sm text-gray-400">Telepon: (021) 1234567 | Email: sdn3ngantru.ngantang@gmail.com</p>
+            </div>
+            <div class="text-sm text-gray-500 border-t border-gray-700 pt-4">
+                &copy; 2025 Aburrizal Hamdani Lubis - Operator - SDN 3 Ngantru - Hak Cipta Dilindungi.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
